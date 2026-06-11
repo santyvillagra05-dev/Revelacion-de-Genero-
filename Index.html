@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revelación</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    height:100vh;
+
+    background:linear-gradient(
+        to bottom,
+        #9fd3ff 0%,
+        #9fd3ff 50%,
+        #ffc0d9 50%,
+        #ffc0d9 100%
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenedor{
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    color:white;
+    font-size:2.3em;
+    text-shadow:2px 2px 6px rgba(0,0,0,.3);
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 40px;
+    font-size:24px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background:white;
+    color:#ff69b4;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Globos */
+
+.globo{
+    position:absolute;
+    bottom:-150px;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:subir linear infinite;
+}
+
+.azul{
+    background:#4da6ff;
+}
+
+.rosa{
+    background:#ff8fc0;
+}
+
+.blanco{
+    background:white;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* Confeti */
+
+.confeti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Globos -->
+
+<div class="globo azul" style="left:5%;animation-duration:14s;"></div>
+<div class="globo rosa" style="left:20%;animation-duration:18s;"></div>
+<div class="globo blanco" style="left:35%;animation-duration:16s;"></div>
+<div class="globo azul" style="left:55%;animation-duration:20s;"></div>
+<div class="globo rosa" style="left:75%;animation-duration:17s;"></div>
+<div class="globo blanco" style="left:90%;animation-duration:15s;"></div>
+
+<div class="contenedor">
+    <h1>
+        🎈 ¿Están listos para descubrir el nuevo integrante de la familia? 🎈
+    </h1>
+
+    <button onclick="mostrarMensaje()">
+        Sí
+    </button>
+</div>
+
+<script>
+
+function mostrarMensaje(){
+    alert("⏳ Siga esperando...");
+}
+
+/* Generar confeti */
+
+for(let i=0;i<80;i++){
+
+    let c=document.createElement("div");
+
+    c.className="confeti";
+
+    c.style.left=Math.random()*100+"%";
+    c.style.top=Math.random()*100+"%";
+
+    c.style.background=
+        Math.random()>0.5 ? "#4da6ff" : "#ff8fc0";
+
+    document.body.appendChild(c);
+}
+
+</script>
+
+</body>
+</html>
